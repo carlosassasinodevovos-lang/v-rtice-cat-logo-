@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta name="description" content="VÉRTICE — moda masculina, estilo e personalidade. Catálogo oficial.">
+  <title>VÉRTICE — Moda Masculina</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0c0c0d;--panel:#141416;--panel2:#1b1b1e;--text:#f4f2ee;--muted:#a6a3a0;--line:#2b2b2f;--line-soft:#1f1f23;--silver:#d0ceca;--accent:#eae7e2;--max:1200px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+    .announcement{padding:9px 16px;text-align:center;background:var(--accent);color:#141414;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(12,12,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:var(--max);margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:.18em;line-height:1}.brand small{display:block;font:600 8.5px "DM Sans",sans-serif;letter-spacing:.34em;color:var(--muted);text-align:center;margin-top:4px}
+    .navlinks{display:flex;gap:28px;color:#d0ceca;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}.navlinks a:hover{color:#fff}
+    .bag{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:30px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+    .hero{max-width:var(--max);margin:0 auto;padding:52px 24px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+    .eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
+    h1{font:500 clamp(42px,6vw,74px)/1.02 "Playfair Display",serif;letter-spacing:.01em;margin:16px 0 18px}
+    .hero p{max-width:460px;color:var(--muted);line-height:1.8;font-size:14px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#141414;padding:14px 24px;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--accent)}
+    .cta-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero-image{height:470px;position:relative;overflow:hidden;background:#19191c;border:1px solid var(--line-soft)}
+    .hero-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+    .hero-stamp{position:absolute;bottom:20px;left:20px;background:rgba(12,12,13,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:11px 15px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+    .section{max-width:var(--max);margin:auto;padding:34px 24px 80px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+    h2{font:500 36px "Playfair Display",serif;margin:8px 0 0}
+    .section-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.section-head p,.count-label{color:var(--muted);font-size:12px;margin:0}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+    .filters{display:flex;flex-wrap:wrap;gap:8px}
+    .filter{background:transparent;border:1px solid var(--line);color:#c8c5c1;padding:9px 15px;border-radius:30px;font-size:11.5px}
+    .filter.active,.filter:hover{background:var(--accent);color:#141414;border-color:var(--accent);font-weight:600}
+    .search-box{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:7px 14px;min-width:230px}
+    .search-box input{background:transparent;border:0;color:var(--text);font-size:12.5px;width:100%;outline:none}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .product{min-width:0;background:var(--panel);border:1px solid var(--line-soft);display:flex;flex-direction:column}
+    .photo{height:340px;position:relative;overflow:hidden;background:#1e1e22}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .tag{position:absolute;top:13px;left:13px;background:rgba(12,12,13,.84);border:1px solid rgba(255,255,255,.14);color:#f4f2ee;padding:6px 10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    .product-info{padding:18px;display:flex;flex-direction:column;flex:1}
+    .category-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .category{font-size:9.5px;color:#b2afab;letter-spacing:.2em;text-transform:uppercase}.sku{font-size:10px;color:#787572}
+    .product h3{font:500 20px/1.25 "Playfair Display",serif;margin:8px 0 6px}
+    .description{font-size:12.5px;color:var(--muted);line-height:1.6;min-height:40px;margin:0}
+    .swatches{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}.swatch{font-size:10.5px;color:#d6d3ce;background:var(--panel2);border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+    .price{font-size:12px;color:#e8e6e1;font-weight:500}.details{border:1px solid #6f6f75;background:transparent;color:#f4f2ee;padding:9px 13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--line);color:var(--muted);font-size:13px}
+    .banner{background:var(--accent);color:#141414;padding:56px 24px;text-align:center}
+    footer{border-top:1px solid var(--line);padding:38px 24px;color:var(--muted);font-size:11.5px}
+    .foot-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .foot-brand{font:22px "Playfair Display",serif;letter-spacing:.16em;color:var(--text)}
+    .modal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}
+    .modal-box{background:#151518;border:1px solid #3f3f46;max-width:540px;width:100%;overflow:hidden;position:relative}
+    .modal-media{height:290px;background:#1e1e22;overflow:hidden}.modal-media img{width:100%;height:100%;object-fit:cover}
+    .modal-body{padding:26px}.close{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(12,12,13,.82);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px}
+    .modal h3{font:500 26px "Playfair Display",serif;margin:8px 0 10px}.modal p{font-size:13px;color:#c5c2be;line-height:1.7;margin:0 0 14px}
+    .modal-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 18px;padding:12px;background:var(--panel);border:1px solid var(--line-soft);font-size:11.5px}.modal-specs span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+    .modal .cta{width:100%}
+    @media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr}.hero-image{height:340px;grid-row:1}.grid{gap:12px}.photo{height:245px}.product-bottom{align-items:flex-start;flex-direction:column}.details{width:100%}}
+    @media(max-width:420px){.grid{grid-template-columns:1fr}.photo{height:330px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">VÉRTICE · VISTA SUA ESSÊNCIA</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">VÉRTICE<small>MODA MASCULINA</small></a>
+      <div class="navlinks"><a href="#colecao">Catálogo</a><a href="#sobre">Nossa proposta</a><a href="#contato">Contato</a></div>
+      <a class="bag" href="#colecao">VER CATÁLOGO ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Estilo · atitude · personalidade</div>
+        <h1>Vista sua<br><em>essência.</em></h1>
+        <p>Seleção curada de jaquetas Velejador, malhas Zara, camisetas Dry Fit e espaço dedicado para Shorts.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#colecao">Explorar coleção</a>
+          <a class="cta cta-ghost" href="#colecao" data-jump-filter="zara">Linha Zara</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1100&q=85" alt="Editorial VÉRTICE">
+        <div class="hero-stamp">Nova perspectiva · 2026</div>
+      </div>
+    </section>
+    <section class="section" id="colecao">
+      <div class="section-head">
+        <div><div class="eyebrow">Escolhas VÉRTICE</div><h2>Catálogo</h2></div>
+        <div class="section-meta"><p>Identificação individual por peça e categoria.</p><span class="count-label" id="countLabel"></span></div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="velejador">Velejador</button>
+          <button class="filter" data-filter="zara">Zara</button>
+          <button class="filter" data-filter="dry-fit">Camisa Dry Fit</button>
+          <button class="filter" data-filter="shorts">Shorts</button>
+        </div>
+        <div class="search-box"><input type="search" id="searchInput" placeholder="Buscar peça, cor ou linha..."></div>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+    <section class="banner" id="sobre">
+      <div class="eyebrow" style="color:#4d4b48">VÉRTICE · MODA MASCULINA</div>
+      <h2>Seu estilo. Sua identidade.</h2>
+      <p style="color:#4a4845">Velejador, Zara, Camisa Dry Fit e Shorts organizados em um único catálogo.</p>
+    </section>
+  </main>
+  <footer id="contato">
+    <div class="foot-inner">
+      <div><div class="foot-brand">VÉRTICE</div><div>Vista sua essência.</div></div>
+      <div>Instagram: @vertice.store<br>Atendimento pelo direct</div>
+      <div>© <span id="year"></span> VÉRTICE. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="close" id="close" aria-label="Fechar">×</button>
+      <div class="modal-media"><img id="modalImg" src="" alt=""></div>
+      <div class="modal-body">
+        <div class="eyebrow" id="modalCat"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <div class="modal-specs">
+          <div><span>Arquivo</span><strong id="modalFile"></strong></div>
+          <div><span>Disponibilidade</span><strong id="modalPrice"></strong></div>
+        </div>
+        <a class="cta" href="https://www.instagram.com/vertice.store/" target="_blank" rel="noopener">Consultar pelo Instagram</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const categoryNames = {"velejador":"Velejador","zara":"Zara","dry-fit":"Camisa Dry Fit","shorts":"Shorts"};
+    const products = [
+  {
+    "id": 1,
+    "sku": "VT-VLJ-01",
+    "name": "Jaqueta Velejador Cinza",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Cinza",
+      "Logo vermelho",
+      "Capuz embutido"
+    ],
+    "desc": "Jaqueta corta-vento estilo velejador em tom cinza com assinatura HILFIGER.",
+    "image": "assets/item_01.jpeg",
+    "sourceFile": "item_01.jpeg"
+  },
+  {
+    "id": 2,
+    "sku": "VT-VLJ-02",
+    "name": "Jaqueta Velejador Preta",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Preto",
+      "Forro matelassê",
+      "Logo vermelho"
+    ],
+    "desc": "Jaqueta velejador preta com forro interno matelassê e acabamento bordado.",
+    "image": "assets/item_02.jpeg",
+    "sourceFile": "item_02.jpeg"
+  },
+  {
+    "id": 3,
+    "sku": "VT-VLJ-03",
+    "name": "Jaqueta Velejador Off-White",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Off-white",
+      "Logo azul",
+      "Patch areia"
+    ],
+    "desc": "Versão clara da jaqueta velejador com escrita HILFIGER em azul.",
+    "image": "assets/item_03.jpeg",
+    "sourceFile": "item_03.jpeg"
+  },
+  {
+    "id": 4,
+    "sku": "VT-VLJ-04",
+    "name": "Kit Velejador Trio (Preta, Cinza e Off-White)",
+    "category": "velejador",
+    "label": "Kit 3 Peças",
+    "price": "Consulte",
+    "variants": [
+      "Preta",
+      "Cinza",
+      "Off-white"
+    ],
+    "desc": "Conjunto com as três variações da jaqueta velejador lado a lado.",
+    "image": "assets/item_04.jpeg",
+    "sourceFile": "item_04.jpeg"
+  },
+  {
+    "id": 5,
+    "sku": "VT-VLJ-05",
+    "name": "Jaqueta Velejador Off-White (Detalhe)",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Off-white",
+      "Tag original"
+    ],
+    "desc": "Registro adicional da jaqueta velejador off-white para conferência de caimento.",
+    "image": "assets/item_05.jpeg",
+    "sourceFile": "item_05.jpeg"
+  },
+  {
+    "id": 6,
+    "sku": "VT-VLJ-06",
+    "name": "Jaqueta Velejador Cinza (Detalhe)",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Cinza",
+      "Tag original"
+    ],
+    "desc": "Registro adicional da jaqueta velejador cinza com foco no forro e costura.",
+    "image": "assets/item_06.jpeg",
+    "sourceFile": "item_06.jpeg"
+  },
+  {
+    "id": 7,
+    "sku": "VT-VLJ-07",
+    "name": "Jaqueta Velejador Preta (Detalhe)",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Preto",
+      "Tag original"
+    ],
+    "desc": "Registro adicional da jaqueta velejador preta destacando o matelassê interno.",
+    "image": "assets/item_07.jpeg",
+    "sourceFile": "item_07.jpeg"
+  },
+  {
+    "id": 8,
+    "sku": "VT-VLJ-08",
+    "name": "Kit Velejador Trio (Ângulo 2)",
+    "category": "velejador",
+    "label": "Kit 3 Peças",
+    "price": "Consulte",
+    "variants": [
+      "Preta",
+      "Cinza",
+      "Off-white"
+    ],
+    "desc": "Segundo ângulo do trio de jaquetas velejador para conferência de cores.",
+    "image": "assets/item_08.jpeg",
+    "sourceFile": "item_08.jpeg"
+  },
+  {
+    "id": 9,
+    "sku": "VT-ZAR-01",
+    "name": "Camisa Tricô Listrada Zara",
+    "category": "zara",
+    "label": "Zara",
+    "price": "Consulte",
+    "variants": [
+      "Preto e branco",
+      "Manga curta"
+    ],
+    "desc": "Camisa em tricô listrado horizontal preto e branco com barra canelada e tag Zara.",
+    "image": "assets/item_09.jpeg",
+    "sourceFile": "item_09.jpeg"
+  },
+  {
+    "id": 10,
+    "sku": "VT-ZAR-02",
+    "name": "Trio Malhas Texturizadas Zara",
+    "category": "zara",
+    "label": "Zara · Trio",
+    "price": "Consulte",
+    "variants": [
+      "Preto",
+      "Branco",
+      "Cinza"
+    ],
+    "desc": "Conjunto de malhas texturizadas com gola e punhos contrastantes Zara.",
+    "image": "assets/item_10.jpeg",
+    "sourceFile": "item_10.jpeg"
+  },
+  {
+    "id": 11,
+    "sku": "VT-DRY-01",
+    "name": "Trio Camisas Dry Fit Jordan (Costas / Logo)",
+    "category": "dry-fit",
+    "label": "Dry Fit",
+    "price": "Consulte",
+    "variants": [
+      "Preta",
+      "Branca",
+      "Vermelha"
+    ],
+    "desc": "Camisas Dry Fit em três cores com estampa esportiva Jordan.",
+    "image": "assets/item_11.jpeg",
+    "sourceFile": "item_11.jpeg"
+  },
+  {
+    "id": 12,
+    "sku": "VT-DRY-02",
+    "name": "Trio Camisas Dry Fit Jordan (Estampa Frontal)",
+    "category": "dry-fit",
+    "label": "Dry Fit",
+    "price": "Consulte",
+    "variants": [
+      "Preta",
+      "Branca",
+      "Vermelha"
+    ],
+    "desc": "Linha Dry Fit com estampa frontal de movimento nas cores preta, branca e vermelha.",
+    "image": "assets/item_12.jpeg",
+    "sourceFile": "item_12.jpeg"
+  },
+  {
+    "id": 13,
+    "sku": "VT-DRY-03",
+    "name": "Trio Camisas Dry Fit Swoosh TM",
+    "category": "dry-fit",
+    "label": "Dry Fit",
+    "price": "Consulte",
+    "variants": [
+      "Branca",
+      "Preta",
+      "Vermelha"
+    ],
+    "desc": "Camisas Dry Fit com recorte Swoosh ampliado e detalhe TM.",
+    "image": "assets/item_13.jpeg",
+    "sourceFile": "item_13.jpeg"
+  },
+  {
+    "id": 14,
+    "sku": "VT-EXT-14",
+    "name": "Peça Vértice #14",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_14.jpeg",
+    "sourceFile": "item_14.jpeg"
+  },
+  {
+    "id": 15,
+    "sku": "VT-EXT-15",
+    "name": "Peça Vértice #15",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_15.jpeg",
+    "sourceFile": "item_15.jpeg"
+  },
+  {
+    "id": 16,
+    "sku": "VT-EXT-16",
+    "name": "Peça Vértice #16",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_16.jpeg",
+    "sourceFile": "item_16.jpeg"
+  },
+  {
+    "id": 17,
+    "sku": "VT-EXT-17",
+    "name": "Peça Vértice #17",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_17.jpeg",
+    "sourceFile": "item_17.jpeg"
+  },
+  {
+    "id": 18,
+    "sku": "VT-EXT-18",
+    "name": "Peça Vértice #18",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_18.jpeg",
+    "sourceFile": "item_18.jpeg"
+  },
+  {
+    "id": 19,
+    "sku": "VT-EXT-19",
+    "name": "Peça Vértice #19",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_19.jpeg",
+    "sourceFile": "item_19.jpeg"
+  },
+  {
+    "id": 20,
+    "sku": "VT-EXT-20",
+    "name": "Peça Vértice #20",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_20.jpeg",
+    "sourceFile": "item_20.jpeg"
+  },
+  {
+    "id": 21,
+    "sku": "VT-EXT-21",
+    "name": "Peça Vértice #21",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_21.jpeg",
+    "sourceFile": "item_21.jpeg"
+  },
+  {
+    "id": 22,
+    "sku": "VT-EXT-22",
+    "name": "Peça Vértice #22",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_22.jpeg",
+    "sourceFile": "item_22.jpeg"
+  },
+  {
+    "id": 23,
+    "sku": "VT-EXT-23",
+    "name": "Peça Vértice #23",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_23.jpeg",
+    "sourceFile": "item_23.jpeg"
+  },
+  {
+    "id": 24,
+    "sku": "VT-EXT-24",
+    "name": "Peça Vértice #24",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_24.jpeg",
+    "sourceFile": "item_24.jpeg"
+  },
+  {
+    "id": 25,
+    "sku": "VT-EXT-25",
+    "name": "Peça Vértice #25",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_25.jpeg",
+    "sourceFile": "item_25.jpeg"
+  },
+  {
+    "id": 26,
+    "sku": "VT-EXT-26",
+    "name": "Peça Vértice #26",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_26.jpeg",
+    "sourceFile": "item_26.jpeg"
+  },
+  {
+    "id": 27,
+    "sku": "VT-EXT-27",
+    "name": "Peça Vértice #27",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_27.jpeg",
+    "sourceFile": "item_27.jpeg"
+  },
+  {
+    "id": 28,
+    "sku": "VT-EXT-28",
+    "name": "Peça Vértice #28",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_28.jpeg",
+    "sourceFile": "item_28.jpeg"
+  },
+  {
+    "id": 29,
+    "sku": "VT-EXT-29",
+    "name": "Peça Vértice #29",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_29.jpeg",
+    "sourceFile": "item_29.jpeg"
+  },
+  {
+    "id": 30,
+    "sku": "VT-EXT-30",
+    "name": "Peça Vértice #30",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_30.jpeg",
+    "sourceFile": "item_30.jpeg"
+  },
+  {
+    "id": 31,
+    "sku": "VT-EXT-31",
+    "name": "Peça Vértice #31",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_31.jpeg",
+    "sourceFile": "item_31.jpeg"
+  },
+  {
+    "id": 32,
+    "sku": "VT-EXT-32",
+    "name": "Peça Vértice #32",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_32.jpeg",
+    "sourceFile": "item_32.jpeg"
+  },
+  {
+    "id": 33,
+    "sku": "VT-EXT-33",
+    "name": "Peça Vértice #33",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_33.jpeg",
+    "sourceFile": "item_33.jpeg"
+  },
+  {
+    "id": 34,
+    "sku": "VT-EXT-34",
+    "name": "Peça Vértice #34",
+    "category": "velejador",
+    "label": "Velejador",
+    "price": "Consulte",
+    "variants": [
+      "Consulte"
+    ],
+    "desc": "Peça adicional incluída no pacote de imagens.",
+    "image": "assets/item_34.jpeg",
+    "sourceFile": "item_34.jpeg"
+  }
+];
+    const productsEl = document.getElementById("products"), countLabel = document.getElementById("countLabel"), searchInput = document.getElementById("searchInput"), modal = document.getElementById("modal");
+    let activeFilter = "todos";
+    function render(){
+      const term = searchInput.value.trim().toLowerCase();
+      const list = products.filter(p => (activeFilter==="todos" || p.category===activeFilter) && (!term || `${p.name} ${p.desc} ${p.variants.join(" ")} ${categoryNames[p.category]}`.toLowerCase().includes(term)));
+      countLabel.textContent = `${list.length} ${list.length===1?"peça":"peças"}`;
+      if(!list.length){
+        productsEl.innerHTML = `<div class="empty-state">${activeFilter==="shorts"&&!term?"Categoria Shorts criada e pronta! Adicione fotos de shorts em assets/ e no array products.":"Nenhuma peça encontrada."}</div>`;
+        return;
+      }
+      productsEl.innerHTML = list.map(p => `
+        <article class="product">
+          <div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="tag">${p.label}</span></div>
+          <div class="product-info">
+            <div class="category-row"><span class="category">${categoryNames[p.category]||p.category}</span><span class="sku">${p.sku}</span></div>
+            <h3>${p.name}</h3>
+            <p class="description">${p.desc}</p>
+            <div class="swatches">${p.variants.map(v=>`<span class="swatch">${v}</span>`).join("")}</div>
+            <div class="product-bottom"><span class="price">${p.price}</span><button class="details" data-id="${p.id}">Ver detalhes</button></div>
+          </div>
+        </article>`).join("");
+      productsEl.querySelectorAll(".details").forEach(b=>b.addEventListener("click",()=>showProduct(Number(b.dataset.id))));
+    }
+    function showProduct(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalCat").textContent = `VÉRTICE · ${categoryNames[p.category].toUpperCase()} (${p.sku})`;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalText").textContent = `${p.desc} Variações: ${p.variants.join(", ")}.`;
+      document.getElementById("modalFile").textContent = p.sourceFile;
+      document.getElementById("modalPrice").textContent = p.price;
+      modal.classList.add("open");
+    }
+    function setFilter(f){ activeFilter=f; document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===f)); render(); }
+    document.getElementById("close").addEventListener("click",()=>modal.classList.remove("open"));
+    modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]"); if(b) setFilter(b.dataset.filter);});
+    document.querySelectorAll("[data-jump-filter]").forEach(el=>el.addEventListener("click",()=>setFilter(el.dataset.jumpFilter)));
+    searchInput.addEventListener("input",render);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
